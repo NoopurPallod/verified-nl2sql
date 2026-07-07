@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #080D19;
+  margin: 0;
+}
+
+::selection { background: #6E8CFF; color: #080D19; }
+
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.cursor-blink { animation: blink 1.1s step-end infinite; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-slide-in { animation: fadeSlideIn 0.35s ease-out both; }
+
+@keyframes gaugeFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.gauge-fill { transform-origin: left; animation: gaugeFill 0.5s ease-out both; }
+
+.segment-delay-0 { animation-delay: 0ms; }
+.segment-delay-1 { animation-delay: 80ms; }
+.segment-delay-2 { animation-delay: 160ms; }
+.segment-delay-3 { animation-delay: 240ms; }
+.segment-delay-4 { animation-delay: 320ms; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #233150; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2d3d63; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink, .fade-slide-in, .gauge-fill { animation: none !important; }
+}

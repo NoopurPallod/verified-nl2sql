@@ -1,0 +1,1451 @@
+{
+  "summary": {
+    "total_questions": 144,
+    "correct": 100,
+    "execution_accuracy": 0.694,
+    "low_confidence_flagged": 0,
+    "low_confidence_wrong_rate": "N/A"
+  },
+  "details": [
+    {
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%';",
+      "gold_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names and release years for all the songs of the youngest singer?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer);",
+      "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the total number of singers?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM singer;",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the average and maximum capacities for all stadiums ?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT AVG(Capacity) , MAX(Capacity) FROM stadium;",
+      "gold_sql": "select avg(capacity) ,  max(capacity) from stadium",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;",
+      "gold_sql": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20;",
+      "gold_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Song_Name, Song_release_year FROM singer ORDER BY Age ASC LIMIT 1;",
+      "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names , themes , and number of singers for every concert ?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT concert_Name, Theme, COUNT(Singer_ID) FROM concert LEFT JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY concert.concert_ID, concert_Name, Theme;",
+      "gold_sql": "select t2.concert_name ,  t2.theme ,  count(*) from singer_in_concert as t1 join concert as t2 on t1.concert_id  =  t2.concert_id group by t2.concert_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the average, minimum, and maximum age for all French singers?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France';",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the year that had the most concerts?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1;",
+      "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC;",
+      "gold_sql": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT T1.Name, T1.Location FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T2.Year IN ('2014', '2015') GROUP BY T1.Name, T1.Location HAVING COUNT(DISTINCT T2.Year) = 2;",
+      "gold_sql": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List singer names and number of concerts for each singer.",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT s.Name, COUNT(sic.concert_ID) FROM singer s JOIN singer_in_concert sic ON s.Singer_ID = sic.Singer_ID GROUP BY s.Name;",
+      "gold_sql": "SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List all singer names in concerts in year 2014.",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = '2014';",
+      "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of concerts happened in the stadium with the highest capacity .",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM concert WHERE Stadium_ID = (SELECT Stadium_ID FROM stadium ORDER BY Capacity DESC LIMIT 1);",
+      "gold_sql": "select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the maximum capacity and the average of all stadiums ?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium;",
+      "gold_sql": "select max(capacity), average from stadium",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the name and capacity for the stadium with the highest average attendance?",
+      "db_path": "spider_data/database/concert_singer/concert_singer.sqlite",
+      "predicted_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1;",
+      "gold_sql": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "For each continent, list its id, name, and how many countries it has?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT C.ContId, C.Continent, COUNT(countries.CountryId) FROM continents C LEFT JOIN countries ON C.ContId = countries.Continent GROUP BY C.ContId, C.Continent;",
+      "gold_sql": "SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "For a volvo model, how many cylinders does the version with least accelerate have?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT Cylinders FROM cars_data WHERE Id IN (SELECT MakeId FROM car_names WHERE Make = 'volvo') ORDER BY Accelerate ASC LIMIT 1;",
+      "gold_sql": "SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How much does the car accelerate that makes amc hornet sportabout (sw)?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T4.Accelerate FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker JOIN car_names AS T3 ON T2.ModelId = T3.Model JOIN cars_data AS T4 ON T3.MakeId = T4.Id WHERE T1.FullName = 'AMC' AND T2.Model = 'Hornet Sportabout (SW)';",
+      "gold_sql": "SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Make  =  'amc hornet sportabout (sw)';",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the ids and names of all countries that either have more than 3 car makers or produce fiat model ?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.CountryId, T1.CountryName FROM countries AS T1 WHERE T1.CountryId IN (SELECT T2.Country FROM car_makers AS T2 GROUP BY T2.Country HAVING COUNT(T2.Id) > 3) OR T1.CountryName IN (SELECT T3.CountryName FROM countries AS T3 JOIN car_makers AS T4 ON T3.CountryId = T4.Country JOIN model_list AS T5 ON T4.Id = T5.Maker WHERE T5.Model = 'fiat');",
+      "gold_sql": "select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  3 union select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country join model_list as t3 on t2.id  =  t3.maker where t3.model  =  'fiat';",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980;",
+      "gold_sql": "select max(mpg) from cars_data where cylinders  =  8 or year  <  1980",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the ids and makers of all car makers that produce at least 2 models and make more than 3 cars?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.Id, T1.Maker FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker WHERE T1.Country IN (SELECT CountryId FROM countries GROUP BY CountryId HAVING COUNT(CountryId) > 3) GROUP BY T1.Id, T1.Maker HAVING COUNT(T2.ModelId) >= 2;",
+      "gold_sql": "SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >=  2 INTERSECT SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model GROUP BY T1.Id HAVING count(*)  >  3;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the horsepower of the car with the greatest accelerate?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT Horsepower FROM cars_data WHERE Accelerate = (SELECT MAX(Accelerate) FROM cars_data);",
+      "gold_sql": "SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the maximum accelerate for all the different cylinders?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT Cylinders, MAX(Accelerate) FROM cars_data GROUP BY Cylinders;",
+      "gold_sql": "SELECT max(Accelerate) ,  Cylinders FROM CARS_DATA GROUP BY Cylinders;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many car models are produced in the usa?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT T4.Model) FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country JOIN model_list AS T4 ON T2.Id = T4.Maker WHERE T1.CountryName = 'USA';",
+      "gold_sql": "SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the number of cars with more than 4 cylinders?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders > 4;",
+      "gold_sql": "SELECT count(*) FROM CARS_DATA WHERE Cylinders  >  4;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the number of countries with more than 2 car makers ?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT COUNT(T1.CountryId) FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE T1.CountryId IN (SELECT Country FROM car_makers GROUP BY Country HAVING COUNT(Id) > 2);",
+      "gold_sql": "select count(*) from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  2",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the makers and models?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.Maker, T2.Model FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker;",
+      "gold_sql": "SELECT Maker ,  Model FROM MODEL_LIST;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many continents are there?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT COUNT(ContId) FROM continents;",
+      "gold_sql": "SELECT count(*) FROM CONTINENTS;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which of the countries has the most car makers? List the country name.",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ORDER BY COUNT(T2.Id) DESC LIMIT 1;",
+      "gold_sql": "SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which model has the most version(make) of cars?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.ModelId GROUP BY T2.Model ORDER BY COUNT(T1.Make) DESC LIMIT 1;",
+      "gold_sql": "SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names of all European countries with at least 3 manufacturers?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.CountryName FROM countries AS T1 JOIN continents AS T2 ON T1.Continent = T2.ContId WHERE T2.Continent = 'Europe' GROUP BY T1.CountryName HAVING COUNT(T1.CountryId) >= 3;",
+      "gold_sql": "SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent  =  T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId  =  T3.Country WHERE T2.Continent  =  'europe' GROUP BY T1.CountryName HAVING count(*)  >=  3;",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the name of each continent and how many car makers are there in each one?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT T1.Continent, COUNT(T4.Id) FROM continents AS T1 INNER JOIN countries AS T2 ON T1.ContId = T2.Continent INNER JOIN car_makers AS T4 ON T2.CountryId = T4.Country GROUP BY T1.Continent;",
+      "gold_sql": "SELECT T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.continent JOIN car_makers AS T3 ON T2.CountryId  =  T3.Country GROUP BY T1.Continent;",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the number of makers of care in France?",
+      "db_path": "spider_data/database/car_1/car_1.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT T3.Maker) FROM countries AS T1 JOIN car_makers AS T3 ON T1.CountryId = T3.Country JOIN continents AS T2 ON T1.Continent = T2.ContId WHERE T1.CountryName = 'France';",
+      "gold_sql": "SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which employee received the biggest bonus? Give me the employee name.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID ORDER BY T2.Bonus DESC LIMIT 1;",
+      "gold_sql": "SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID ORDER BY t2.bonus DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which cities do more than one employee under age 30 come from?",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT City FROM employee WHERE Age < 30 GROUP BY City HAVING COUNT(*) > 1;",
+      "gold_sql": "SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count(*)  >  1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of employees for each city.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT City, COUNT(*) FROM employee GROUP BY City;",
+      "gold_sql": "SELECT count(*) ,  city FROM employee GROUP BY city",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the name of the shop that is hiring the largest number of employees?",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT T1.Name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Name ORDER BY COUNT(T2.Employee_ID) DESC LIMIT 1;",
+      "gold_sql": "SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t1.shop_id ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many different store locations are there?",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT Location) FROM shop;",
+      "gold_sql": "SELECT count(DISTINCT LOCATION) FROM shop",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the names of employees who never won any award in the evaluation.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation);",
+      "gold_sql": "SELECT name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give me all the information about hiring.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT * FROM hiring;",
+      "gold_sql": "SELECT * FROM hiring",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which employee received the most awards in evaluations? Give me the employee name.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT T1.Name FROM employee AS T1 INNER JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID GROUP BY T1.Name ORDER BY COUNT(T2.Year_awarded) DESC LIMIT 1;",
+      "gold_sql": "SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID GROUP BY t2.Employee_ID ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of shops in each location.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Location, COUNT(*) FROM shop GROUP BY Location;",
+      "gold_sql": "SELECT count(*) ,  LOCATION FROM shop GROUP BY LOCATION",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which shop has the most employees? Give me the shop name.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT T1.Name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Name ORDER BY COUNT(T2.Employee_ID) DESC LIMIT 1;",
+      "gold_sql": "SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t1.shop_id ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of employees",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM employee;",
+      "gold_sql": "SELECT count(*) FROM employee",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names of the employees who never received any evaluation?",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation);",
+      "gold_sql": "SELECT name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the name, location and district of all shops in descending order of number of products.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name, Location, District FROM shop ORDER BY Number_products DESC;",
+      "gold_sql": "SELECT name ,  LOCATION ,  district FROM shop ORDER BY number_products DESC",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which shops' number products is above the average? Give me the shop names.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop);",
+      "gold_sql": "SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List the names of employees and sort in ascending order of age.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name FROM employee ORDER BY Age ASC;",
+      "gold_sql": "SELECT name FROM employee ORDER BY age",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the minimum and maximum number of products of all stores.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT MIN(Number_products), MAX(Number_products) FROM shop;",
+      "gold_sql": "SELECT min(Number_products) ,  max(Number_products) FROM shop",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Sort employee names by their age in ascending order.",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT Name FROM employee ORDER BY Age ASC;",
+      "gold_sql": "SELECT name FROM employee ORDER BY age",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which district has both stores with less than 3000 products and stores with more than 10000 products?",
+      "db_path": "spider_data/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "predicted_sql": "SELECT District FROM shop WHERE Number_products < 3000 INTERSECT SELECT District FROM shop WHERE Number_products > 10000;",
+      "gold_sql": "SELECT district FROM shop WHERE Number_products  <  3000 INTERSECT SELECT district FROM shop WHERE Number_products  >  10000",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the id, name and membership level of visitors who have spent the largest amount of money in total in all museum tickets?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT v.ID, v.Name, v.Level_of_membership FROM visitor v JOIN visit t ON v.ID = t.visitor_ID GROUP BY v.ID ORDER BY SUM(t.Total_spent) DESC LIMIT 1;",
+      "gold_sql": "SELECT t2.visitor_id ,  t1.name ,  t1.Level_of_membership FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id GROUP BY t2.visitor_id ORDER BY sum(t2.Total_spent) DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the name of the museum that had no visitor yet?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Name FROM museum WHERE Museum_ID NOT IN (SELECT Museum_ID FROM visit);",
+      "gold_sql": "SELECT name FROM museum WHERE Museum_ID NOT IN (SELECT museum_id FROM visit)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the opening year and staff number of the museum named Plaza Museum?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Open_Year, Num_of_Staff FROM museum WHERE Name = 'Plaza Museum';",
+      "gold_sql": "SELECT Num_of_Staff ,  Open_Year FROM museum WHERE name  =  'Plaza Museum'",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of visitors who did not visit any museum opened after 2010.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT v.visitor_ID) FROM visit v LEFT JOIN museum m ON v.Museum_ID = m.Museum_ID WHERE m.Open_Year > '2010' OR m.Open_Year IS NULL;",
+      "gold_sql": "SELECT count(*) FROM visitor WHERE id NOT IN (SELECT t2.visitor_id FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID  =  t2.Museum_ID WHERE t1.open_year  >  2010)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the names of the visitors whose membership level is higher than 4, and order the results by the level from high to low.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Name FROM visitor WHERE Level_of_membership > 4 ORDER BY Level_of_membership DESC;",
+      "gold_sql": "SELECT name FROM visitor WHERE Level_of_membership  >  4 ORDER BY Level_of_membership DESC",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many visitors below age 30 are there?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM visitor WHERE Age < 30;",
+      "gold_sql": "SELECT count(*) FROM visitor WHERE age  <  30",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the id and name of the museum visited most times?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT T1.Museum_ID, T1.Name FROM museum T1 JOIN visit T2 ON T1.Museum_ID = T2.Museum_ID GROUP BY T1.Museum_ID ORDER BY COUNT(T2.Museum_ID) DESC LIMIT 1;",
+      "gold_sql": "SELECT t2.Museum_ID ,  t1.name FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID  =  t2.Museum_ID GROUP BY t2.Museum_ID ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the name and membership level of the visitors whose membership level is higher than 4, and sort by their age from old to young.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC;",
+      "gold_sql": "SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the id and name of the museum that has the most staff members?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Museum_ID, Name FROM museum ORDER BY Num_of_Staff DESC LIMIT 1;",
+      "gold_sql": "SELECT museum_id ,  name FROM museum ORDER BY num_of_staff DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the average and maximum number of tickets bought in all visits?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT AVG(Num_of_Ticket), MAX(Num_of_Ticket) FROM visit;",
+      "gold_sql": "SELECT avg(num_of_ticket) ,  max(num_of_ticket) FROM visit",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the total ticket expense of the visitors whose membership level is 1?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT SUM(T1.Num_of_Ticket) FROM visit AS T1 INNER JOIN visitor AS T2 ON T1.visitor_ID = T2.ID WHERE T2.Level_of_membership = 1;",
+      "gold_sql": "SELECT sum(t2.Total_spent) FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id WHERE t1.Level_of_membership  =  1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT v.Name FROM visitor v JOIN visit vt1 ON v.ID = vt1.visitor_ID JOIN museum m1 ON vt1.Museum_ID = m1.Museum_ID JOIN visit vt2 ON v.ID = vt2.visitor_ID JOIN museum m2 ON vt2.Museum_ID = m2.Museum_ID WHERE m1.Open_Year < '2009' AND m2.Open_Year > '2011' AND v.ID = (SELECT visitor_ID FROM visit GROUP BY visitor_ID HAVING COUNT(DISTINCT Museum_ID) > 1);",
+      "gold_sql": "SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID  =  t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID  =  t2.Museum_ID WHERE t3.open_year  >  2011",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the name and age of the visitor who bought the most tickets at once.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT v.Name, v.Age FROM visitor v JOIN visit v2 ON v.ID = v2.visitor_ID ORDER BY v2.Num_of_Ticket DESC LIMIT 1;",
+      "gold_sql": "SELECT t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id ORDER BY t2.num_of_ticket DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the names of museums which have more staff than the minimum staff number of all museums opened after 2010.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT Name FROM museum WHERE Num_of_Staff > (SELECT MIN(Num_of_Staff) FROM museum WHERE Open_Year > '2010');",
+      "gold_sql": "SELECT name FROM museum WHERE num_of_staff  >  (SELECT min(num_of_staff) FROM museum WHERE open_year  >  2010)",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the average age of the visitors whose membership level is not higher than 4?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT AVG(Age) FROM visitor WHERE Level_of_membership <= 4;",
+      "gold_sql": "SELECT avg(age) FROM visitor WHERE Level_of_membership  <=  4",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the id, name and age for visitors who visited some museums more than once.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT DISTINCT v.ID, v.Name, v.Age FROM visitor v JOIN visit t ON v.ID = t.visitor_ID WHERE t.visitor_ID IN (SELECT visitor_ID FROM visit GROUP BY visitor_ID HAVING COUNT(DISTINCT Museum_ID) > 1);",
+      "gold_sql": "SELECT t1.id ,  t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id GROUP BY t1.id HAVING count(*)  >  1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many museums were opened after 2013 or before 2008?",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT COUNT(Museum_ID) FROM museum WHERE Open_Year > '2013' OR Open_Year < '2008';",
+      "gold_sql": "SELECT count(*) FROM museum WHERE open_year  >  2013 OR open_year  <  2008",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the average number of staff working for the museums that were open before 2009.",
+      "db_path": "spider_data/database/museum_visit/museum_visit.sqlite",
+      "predicted_sql": "SELECT AVG(Num_of_Staff) FROM museum WHERE Open_Year < '2009';",
+      "gold_sql": "SELECT avg(num_of_staff) FROM museum WHERE open_year  <  2009",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the first names and country codes for players who won both the WTA Championships and the Australian Open?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT DISTINCT T1.first_name, T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name IN ('WTA Championships', 'Australian Open') AND T2.tourney_name = 'Australian Open' OR T1.player_id IN (SELECT T3.winner_id FROM matches AS T3 WHERE T3.tourney_name = 'WTA Championships');",
+      "gold_sql": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'Australian Open'",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT DISTINCT T1.country_code, T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name IN ('WTA Championships', 'Australian Open') AND T1.player_id IN (SELECT winner_id FROM matches WHERE tourney_name = 'WTA Championships' INTERSECT SELECT winner_id FROM matches WHERE tourney_name = 'Australian Open');",
+      "gold_sql": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'Australian Open'",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many distinct countries do players come from?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT country_code) FROM players;",
+      "gold_sql": "SELECT count(DISTINCT country_code) FROM players",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the total ranking points for each player and their first name.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT T1.first_name, SUM(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name;",
+      "gold_sql": "SELECT sum(ranking_points) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names of tournaments that have more than 10 matches?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT tourney_name FROM matches GROUP BY tourney_name HAVING COUNT(match_num) > 10;",
+      "gold_sql": "SELECT tourney_name FROM matches GROUP BY tourney_name HAVING count(*)  >  10",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the number of players for each country.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT country_code, COUNT(player_id) FROM players GROUP BY country_code;",
+      "gold_sql": "SELECT count(*) ,  country_code FROM players GROUP BY country_code",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the first names of all players, and their total ranking points?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT first_name, SUM(ranking_points) FROM players JOIN rankings ON players.player_id = rankings.player_id GROUP BY first_name;",
+      "gold_sql": "SELECT sum(ranking_points) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 2
+    },
+    {
+      "question": "What are the first names of all players, and their average rankings?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT T1.first_name, AVG(T2.ranking) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name;",
+      "gold_sql": "SELECT avg(ranking) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List the first name and birth date of all players from the country with code USA.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT first_name, birth_date FROM players WHERE country_code = 'USA';",
+      "gold_sql": "SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the names of loser and winner who played in the match with greatest number of minutes.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT T1.loser_name, T1.winner_name FROM matches T1 INNER JOIN (SELECT loser_name, winner_name, minutes, ROW_NUMBER() OVER (ORDER BY minutes DESC) AS minute_rank FROM matches) T2 ON T1.loser_name = T2.loser_name AND T1.winner_name = T2.winner_name AND T1.minutes = T2.minutes WHERE T2.minute_rank = 1;",
+      "gold_sql": "SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the average ranking for each player and their first name.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT AVG(T2.ranking), T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name;",
+      "gold_sql": "SELECT avg(ranking) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the highest rank of losers in all matches.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT MAX(loser_rank) FROM matches;",
+      "gold_sql": "SELECT min(loser_rank) FROM matches",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the name and rank points of the winner who won the most times.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT T1.first_name, T1.last_name, T2.ranking_points FROM players AS T1 INNER JOIN rankings AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.player_id = T3.winner_id GROUP BY T1.player_id ORDER BY COUNT(T3.winner_id) DESC LIMIT 1;",
+      "gold_sql": "SELECT winner_name ,  winner_rank_points FROM matches GROUP BY winner_name ORDER BY count(*) DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "find the code of the country where has the greatest number of players.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT country_code FROM players GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 1;",
+      "gold_sql": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many different loser names are there?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT loser_name) FROM matches;",
+      "gold_sql": "SELECT count(DISTINCT loser_name) FROM matches",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the total number of tours for each ranking date.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT ranking_date, SUM(tours) FROM rankings GROUP BY ranking_date;",
+      "gold_sql": "SELECT sum(tours) ,  ranking_date FROM rankings GROUP BY ranking_date",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the full names of all left handed players, in order of birth date?",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT first_name, last_name FROM players WHERE hand = 'Left' ORDER BY birth_date;",
+      "gold_sql": "SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the first name and country code of the oldest player.",
+      "db_path": "spider_data/database/wta_1/wta_1.sqlite",
+      "predicted_sql": "SELECT first_name, country_code FROM players ORDER BY birth_date ASC LIMIT 1;",
+      "gold_sql": "SELECT first_name ,  country_code FROM players ORDER BY birth_date LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the total number of languages used in Aruba?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT COUNT(Language) FROM countrylanguage WHERE CountryCode = (SELECT Code FROM country WHERE Name = 'Aruba');",
+      "gold_sql": "SELECT COUNT(T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  \"Aruba\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the codes of countries where Spanish is spoken by the largest percentage of people?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT CountryCode FROM countrylanguage WHERE Language = 'Spanish' ORDER BY Percentage DESC LIMIT 1;",
+      "gold_sql": "SELECT CountryCode ,  max(Percentage) FROM countrylanguage WHERE LANGUAGE  =  \"Spanish\" GROUP BY CountryCode",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the codes of countries that do not speak English and do not have Republics for governments.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Code FROM country WHERE GovernmentForm NOT LIKE '%Republic%' AND Code NOT IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English');",
+      "gold_sql": "SELECT Code FROM country WHERE GovernmentForm != \"Republic\" EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE  =  \"English\"",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the population, name and leader of the country with the largest area?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Population, Name, HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1;",
+      "gold_sql": "SELECT Name ,  population ,  HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which countries have greater area than that of any country in Europe?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name FROM country WHERE SurfaceArea > (SELECT MAX(SurfaceArea) FROM country WHERE Continent = 'Europe');",
+      "gold_sql": "SELECT Name FROM country WHERE SurfaceArea  >  (SELECT min(SurfaceArea) FROM country WHERE Continent  =  \"Europe\")",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the average GNP and total population in all nations whose government is US territory?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT AVG(GNP), SUM(Population) FROM country WHERE GovernmentForm = 'US Territory';",
+      "gold_sql": "SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  \"US Territory\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give the name, year of independence, and surface area of the country that has the lowest population.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name, IndepYear, SurfaceArea FROM country ORDER BY Population ASC LIMIT 1;",
+      "gold_sql": "SELECT Name ,  SurfaceArea ,  IndepYear FROM country ORDER BY Population LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which continent speaks the most languages?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(DISTINCT T2.Language) DESC LIMIT 1;",
+      "gold_sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give the names of countries that are in Europe and have a population equal to 80000.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name FROM country WHERE Continent = 'Europe' AND Population = 80000;",
+      "gold_sql": "SELECT Name FROM country WHERE continent  =  \"Europe\" AND Population  =  \"80000\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names and areas of countries with the top 5 largest area?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;",
+      "gold_sql": "SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the names and surface areas of the 5 largest countries.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;",
+      "gold_sql": "SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the continent name which Anguilla belongs to?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT T1.Continent FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode WHERE T2.Name = 'Anguilla';",
+      "gold_sql": "SELECT Continent FROM country WHERE Name  =  \"Anguilla\"",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give the mean GNP and total population of nations which are considered US territory.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT AVG(T1.GNP), SUM(T1.Population) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Code2 = 'US' AND T2.Language = 'English';",
+      "gold_sql": "SELECT avg(GNP) ,  sum(population) FROM country WHERE GovernmentForm  =  \"US Territory\"",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of countries in Asia.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM country WHERE Continent = 'Asia';",
+      "gold_sql": "SELECT count(*) FROM country WHERE continent  =  \"Asia\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the total surface area of the countries in the Caribbean region?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT SUM(SurfaceArea) FROM country WHERE Region = 'Caribbean';",
+      "gold_sql": "SELECT sum(SurfaceArea) FROM country WHERE Region  =  \"Caribbean\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the names of the 3 countries with the fewest people.",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT Name FROM country ORDER BY Population ASC LIMIT 3;",
+      "gold_sql": "SELECT Name FROM country ORDER BY Population ASC LIMIT 3",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which continent has the most diverse languages?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(T2.Language) DESC LIMIT 1;",
+      "gold_sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which regions speak Dutch or English?",
+      "db_path": "spider_data/database/world_1/world_1.sqlite",
+      "predicted_sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Dutch' OR T2.Language = 'English';",
+      "gold_sql": "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"English\" OR T2.Language  =  \"Dutch\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the grade that has the greatest number of high schoolers.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY COUNT(*) DESC LIMIT 1;",
+      "gold_sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show all the grades of the high schoolers.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT grade FROM Highschooler;",
+      "gold_sql": "SELECT grade FROM Highschooler",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of high schoolers in grades 9 or 10.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM Highschooler WHERE grade = 9 OR grade = 10;",
+      "gold_sql": "SELECT count(*) FROM Highschooler WHERE grade  =  9 OR grade  =  10",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show the ids of high schoolers who have friends and are also liked by someone else.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT ID FROM Highschooler WHERE ID IN (SELECT student_id FROM Friend) AND ID IN (SELECT liked_id FROM Likes);",
+      "gold_sql": "SELECT student_id FROM Friend INTERSECT SELECT liked_id FROM Likes",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give the name of the student with the most likes.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT H1.name FROM Highschooler H1 JOIN Likes L ON H1.ID = L.liked_id GROUP BY H1.name ORDER BY COUNT(L.liked_id) DESC LIMIT 1;",
+      "gold_sql": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show the student IDs and numbers of friends corresponding to each.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT student_id, COUNT(friend_id) FROM Friend GROUP BY student_id;",
+      "gold_sql": "SELECT student_id ,  count(*) FROM Friend GROUP BY student_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the average grade of students who have friends?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT AVG(T1.grade) FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T1.ID;",
+      "gold_sql": "SELECT avg(grade) FROM Highschooler WHERE id IN (SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id)",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many likes correspond to each student id?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT student_id, COUNT(liked_id) FROM Likes GROUP BY student_id;",
+      "gold_sql": "SELECT student_id ,  count(*) FROM Likes GROUP BY student_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of friends Kyle has.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM Friend WHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle') OR friend_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle');",
+      "gold_sql": "SELECT count(*) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id WHERE T2.name  =  \"Kyle\"",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the name of the high school student with the most friends.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT H1.name FROM Highschooler H1 JOIN Friend F ON H1.ID = F.student_id GROUP BY H1.name ORDER BY COUNT(F.friend_id) DESC LIMIT 1;",
+      "gold_sql": "SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show the names of students who have a grade higher than 5 and have at least 2 friends.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT H1.name FROM Highschooler H1 JOIN Friend F1 ON H1.ID = F1.student_id GROUP BY H1.name HAVING COUNT(F1.friend_id) >= 2 AND H1.grade > 5;",
+      "gold_sql": "SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id WHERE T2.grade  >  5 GROUP BY T1.student_id HAVING count(*)  >=  2",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Return the names of friends of the high school student Kyle.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.friend_id = T2.ID JOIN Highschooler AS T3 ON T1.student_id = T3.ID WHERE T3.name = 'Kyle';",
+      "gold_sql": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names of all high schoolers in grade 10?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT name FROM Highschooler WHERE grade = 10;",
+      "gold_sql": "SELECT name FROM Highschooler WHERE grade  =  10",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which grade has the most high schoolers?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY COUNT(*) DESC LIMIT 1;",
+      "gold_sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show the names of all high schoolers in grade 10.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT name FROM Highschooler WHERE grade = 10;",
+      "gold_sql": "SELECT name FROM Highschooler WHERE grade  =  10",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How many high schoolers are in each grade?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT grade, COUNT(*) FROM Highschooler GROUP BY grade;",
+      "gold_sql": "SELECT grade ,  count(*) FROM Highschooler GROUP BY grade",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the names of students who have no friends?",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend);",
+      "gold_sql": "SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Show names of all high school students who do not have any friends.",
+      "db_path": "spider_data/database/network_1/network_1.sqlite",
+      "predicted_sql": "SELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend);",
+      "gold_sql": "SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are each owner's first name, last name, and the size of their dog?",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T1.first_name, T1.last_name, T3.size_description FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id INNER JOIN Sizes AS T3 ON T2.size_code = T3.size_code;",
+      "gold_sql": "SELECT T1.first_name ,  T1.last_name ,  T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "How much does the most expensive charge type costs?",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT MAX(charge_amount) FROM Charges;",
+      "gold_sql": "SELECT max(charge_amount) FROM Charges",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which owners live in the state whose name contains the substring 'North'? List his first name, last name and email.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT first_name, last_name, email_address FROM Owners WHERE state LIKE '%North%';",
+      "gold_sql": "SELECT first_name ,  last_name ,  email_address FROM Owners WHERE state LIKE '%North%'",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List the first name of all the professionals along with the description of the treatment they have done.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T1.first_name, T3.treatment_type_description FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id JOIN Treatment_Types AS T3 ON T2.treatment_type_code = T3.treatment_type_code;",
+      "gold_sql": "SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code  =  T3.treatment_type_code",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of professionals who have ever treated dogs.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT professional_id) FROM Treatments;",
+      "gold_sql": "SELECT count(DISTINCT professional_id) FROM Treatments",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What are the arriving date and the departing date of all the dogs?",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT date_arrived, date_departed FROM Dogs;",
+      "gold_sql": "SELECT date_arrived ,  date_departed FROM Dogs",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "List the date of each treatment, together with the first name of the professional who operated it.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T.date_of_treatment, P.first_name FROM Treatments T JOIN Professionals P ON T.professional_id = P.professional_id;",
+      "gold_sql": "SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which breed do the most dogs have? Give me the breed name.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T2.breed_name FROM Dogs AS T1 JOIN Breeds AS T2 ON T1.breed_code = T2.breed_code GROUP BY T2.breed_name ORDER BY COUNT(T1.dog_id) DESC LIMIT 1;",
+      "gold_sql": "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code  =  T2.breed_code GROUP BY T1.breed_name ORDER BY count(*) DESC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of professionals who have not treated any dogs.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM Professionals WHERE professional_id NOT IN (SELECT professional_id FROM Treatments);",
+      "gold_sql": "SELECT count(*) FROM Professionals WHERE professional_id NOT IN ( SELECT professional_id FROM Treatments )",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the number of owners who do not own any dogs at this moment.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT COUNT(*) FROM Owners WHERE owner_id NOT IN (SELECT owner_id FROM Dogs WHERE date_adopted IS NULL AND date_arrived IS NOT NULL);",
+      "gold_sql": "SELECT count(*) FROM Owners WHERE owner_id NOT IN ( SELECT owner_id FROM Dogs )",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Give me the id, role and email of the professionals who did not perform any treatment on dogs.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT professional_id, role_code, email_address FROM Professionals WHERE professional_id NOT IN (SELECT professional_id FROM Treatments);",
+      "gold_sql": "SELECT professional_id ,  role_code ,  email_address FROM Professionals EXCEPT SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which dogs have not cost their owner more than 1000 for treatment ? List the dog names .",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT D.name FROM Dogs D WHERE D.dog_id NOT IN (SELECT T.dog_id FROM Treatments T GROUP BY T.dog_id HAVING SUM(T.cost_of_treatment) > 1000);",
+      "gold_sql": "select name from dogs where dog_id not in ( select dog_id from treatments group by dog_id having sum(cost_of_treatment)  >  1000 )",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which professionals have done at least two treatments? List the professional's id, role, and first name.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T1.professional_id, T1.role_code, T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id, T1.role_code, T1.first_name HAVING COUNT(T2.treatment_id) >= 2;",
+      "gold_sql": "SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T1.owner_id, T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id JOIN Treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id, T1.last_name ORDER BY SUM(T3.cost_of_treatment) DESC LIMIT 1;",
+      "gold_sql": "SELECT T1.owner_id ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1",
+      "correct": false,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "What is the description of the treatment type that costs the least money in total?",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT T2.treatment_type_description FROM (SELECT treatment_type_code, SUM(cost_of_treatment) AS total_cost FROM Treatments GROUP BY treatment_type_code) AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code ORDER BY T1.total_cost LIMIT 1;",
+      "gold_sql": "SELECT T1.treatment_type_description FROM Treatment_types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(cost_of_treatment) ASC LIMIT 1",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Find the distinct breed type and size type combinations for dogs.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT DISTINCT breed_code, size_code FROM Dogs;",
+      "gold_sql": "SELECT DISTINCT breed_code ,  size_code FROM dogs",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Which first names are used for professionals or owners but are not used as dog names?",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs UNION SELECT first_name FROM Professionals EXCEPT SELECT name FROM Dogs;",
+      "gold_sql": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    },
+    {
+      "question": "Count the number of dogs that went through a treatment.",
+      "db_path": "spider_data/database/dog_kennels/dog_kennels.sqlite",
+      "predicted_sql": "SELECT COUNT(DISTINCT dog_id) FROM Treatments;",
+      "gold_sql": "SELECT count(DISTINCT dog_id) FROM Treatments",
+      "correct": true,
+      "confidence": "high",
+      "reasoning": "Verification disabled for this run.",
+      "num_attempts": 1
+    }
+  ]
+}

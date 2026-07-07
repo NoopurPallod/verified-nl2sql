@@ -1,0 +1,22 @@
+[
+  {
+    "db_path": "data/company.sqlite",
+    "question": "What is the average salary in Engineering?",
+    "gold_sql": "SELECT AVG(salary) FROM employees JOIN departments ON employees.department_id = departments.id WHERE departments.name = 'Engineering';"
+  },
+  {
+    "db_path": "data/company.sqlite",
+    "question": "How many employees are in the Sales department?",
+    "gold_sql": "SELECT COUNT(*) FROM employees JOIN departments ON employees.department_id = departments.id WHERE departments.name = 'Sales';"
+  },
+  {
+    "db_path": "data/company.sqlite",
+    "question": "Who has the highest salary?",
+    "gold_sql": "SELECT name FROM employees ORDER BY salary DESC LIMIT 1;"
+  },
+  {
+    "db_path": "data/company.sqlite",
+    "question": "How many departments have no employees?",
+    "gold_sql": "SELECT COUNT(*) FROM departments WHERE id NOT IN (SELECT department_id FROM employees);"
+  }
+]
